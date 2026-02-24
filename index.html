@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Nickname Generator</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 50px 20px;
+  }
+  h1 { margin-bottom: 10px; color: #ffcc00; }
+  select, button {
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+  }
+  button {
+    background: #00ffea;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover { background: #00ddb3; }
+  #nickname {
+    margin-top: 20px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ff6f61;
+  }
+</style>
+</head>
+<body>
+
+<h1>Game Nickname Generator</h1>
+<p>Pick a style and generate your epic gamer nickname!</p>
+
+<select id="styleSelect">
+  <option value="">Select Style</option>
+  <option value="dark">Dark / Hardcore</option>
+  <option value="funny">Funny / Meme</option>
+  <option value="sci-fi">Sci-Fi / Futuristic</option>
+  <option value="casual">Casual / Cool</option>
+</select>
+
+<button onclick="generateNick()">Generate Nickname</button>
+
+<div id="nickname"></div>
+
+<script>
+const nicknames = {
+  dark: ["Shadow", "Nightmare", "Grim", "Reaper", "Oblivion", "DarkLord", "Bloodfang"],
+  funny: ["NoobSlayer", "PancakeMaster", "Chonkzilla", "LOLinator", "SpamKing", "ToastHero"],
+  "sci-fi": ["NeoTech", "CyberNova", "QuantumX", "StarBlaster", "GalacticKid", "VoidRunner"],
+  casual: ["SwiftFox", "CoolBean", "PixelAce", "ChillWizard", "SkyWalker", "CloudDrifter"]
+};
+
+function generateNick() {
+  const style = document.getElementById('styleSelect').value;
+  if (!style) { alert('Please select a style!'); return; }
+  
+  const arr = nicknames[style];
+  const nick = arr[Math.floor(Math.random() * arr.length)] + Math.floor(Math.random() * 99); // aggiunge numero random
+  document.getElementById('nickname').textContent = nick;
+}
+</script>
+
+</body>
+</html>
